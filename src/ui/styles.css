@@ -1,0 +1,214 @@
+:root {
+  --bg: #050a0f;
+  --surface: #0b141d;
+  --surface-2: #111e2b;
+  --border: rgba(52, 211, 153, 0.16);
+  --text: #ecfdf5;
+  --muted: #94a3b8;
+  --emerald: #34d399;
+  --sky: #38bdf8;
+  --amber: #fbbf24;
+  --rose: #fb7185;
+  --font: 'Inter', system-ui, -apple-system, sans-serif;
+  --mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: var(--font);
+  background: radial-gradient(circle at 80% 0%, #092622 0%, var(--bg) 52%);
+  color: var(--text);
+  min-height: 100vh;
+}
+
+.tp-shell {
+  max-width: 1340px;
+  margin: 0 auto;
+  padding: 20px 24px 48px;
+}
+
+.tp-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 15px 20px;
+  background: rgba(11, 20, 29, 0.9);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  margin-bottom: 18px;
+  flex-wrap: wrap;
+}
+
+.tp-title-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.tp-badge-logo {
+  width: 40px;
+  height: 40px;
+  border-radius: 11px;
+  background: linear-gradient(135deg, #34d399, #38bdf8);
+  color: #031510;
+  font-weight: 800;
+  display: grid;
+  place-items: center;
+}
+
+.tp-header h1 { margin: 0; font-size: 19px; }
+.tp-header p { margin: 0; font-size: 12.5px; color: var(--muted); }
+
+.tp-controls {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.tp-select, .tp-input {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  color: var(--text);
+  padding: 8px 12px;
+  font-size: 13px;
+}
+
+.tp-btn {
+  background: linear-gradient(135deg, #34d399, #10b981);
+  color: #021810;
+  border: none;
+  border-radius: 10px;
+  padding: 9px 15px;
+  font-weight: 700;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.tp-btn.secondary {
+  background: var(--surface-2);
+  color: var(--text);
+  border: 1px solid var(--border);
+}
+
+.tp-kpis {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 18px;
+}
+
+@media (max-width: 900px) {
+  .tp-kpis { grid-template-columns: repeat(2, 1fr); }
+}
+
+.tp-kpi {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 15px 18px;
+}
+
+.tp-kpi-label {
+  font-size: 11.5px;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.tp-kpi-val {
+  font-family: var(--mono);
+  font-size: 24px;
+  font-weight: 800;
+  margin-top: 5px;
+  color: var(--emerald);
+}
+
+.tp-copilot {
+  background: linear-gradient(90deg, rgba(52, 211, 153, 0.12), rgba(56, 189, 248, 0.08));
+  border: 1px solid rgba(52, 211, 153, 0.35);
+  border-radius: 14px;
+  padding: 14px 18px;
+  margin-bottom: 18px;
+  font-size: 13.5px;
+  line-height: 1.5;
+}
+
+.tp-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 18px;
+}
+
+@media (max-width: 1024px) {
+  .tp-grid { grid-template-columns: 1fr; }
+}
+
+.tp-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 18px 20px;
+}
+
+.tp-card h2 {
+  margin: 0 0 12px;
+  font-size: 15px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.tp-job {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 12px 14px;
+  margin-bottom: 10px;
+}
+
+.tp-job-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  font-weight: 700;
+  font-size: 13.5px;
+}
+
+.tp-save-pill {
+  font-family: var(--mono);
+  font-size: 12px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: rgba(52, 211, 153, 0.15);
+  color: var(--emerald);
+}
+
+.tp-job-meta {
+  font-size: 12px;
+  color: var(--muted);
+  margin: 5px 0;
+  font-family: var(--mono);
+}
+
+.tp-job-why {
+  font-size: 12.5px;
+  color: #cbd5e1;
+}
+
+.tp-add-form {
+  display: grid;
+  grid-template-columns: 1fr 90px 80px auto;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.tp-chart-wrap {
+  width: 100%;
+  overflow-x: auto;
+}
