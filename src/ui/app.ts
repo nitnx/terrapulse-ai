@@ -1,3 +1,4 @@
+import { fetchGridReport } from '../core/forecast'
 import { DEFAULT_WORKLOADS, GRID_REGIONS, optimizeWorkloads } from '../core/optimizer'
 import type { GridOptimizationReport, HourlyGridForecast, WorkloadJob } from '../core/types'
 
@@ -88,14 +89,24 @@ export function mountTerraPulseApp(root: HTMLElement): void {
     state.statusMsg = `Querying live grid & atmospheric forecast for ${regionId}...`
     render()
     try {
-      const resp = await fetch(`/api/grid-forecast?region=${encodeURIComponent(regionId)}`)
-      const raw = (await resp.json()) as GridOptimizationReport
+      let raw: GridOptimizationReport | null = null
+      try {
+        const resp = await fetch(`/api/grid-forecast?region=${encodeURIComponent(regionId)}`)
+        if (resp.ok && (resp.headers.get('content-type') ?? '').includes('application/json')) {
+          raw = (await resp.json()) as GridOptimizationReport
+        }
+      } catch {
+        // fallback cleanly to direct Open-Meteo browser fetch on static hosting
+      }
+      if (!raw) {
+        raw = await fetchGridReport(regionId, state.customJobs)
+      }
       state.report = optimizeWorkloads(raw.region, raw.hourly, state.customJobs, raw.live)
       state.statusMsg = raw.live
         ? `Live Open-Meteo telemetry synchronized for ${raw.region.name}`
         : `Offline resilient forecast model active for ${raw.region.name}`
     } catch {
-      state.statusMsg = 'Error loading /api/grid-forecast'
+      state.statusMsg = 'Error loading grid telemetry'
     } finally {
       state.loading = false
       render()
